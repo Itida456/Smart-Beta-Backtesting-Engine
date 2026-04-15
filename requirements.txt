@@ -3,7 +3,9 @@ numpy==1.26.3
 xgboost==2.0.3
 scikit-learn==1.4.0
 shap==0.44.1
-streamlit==1.31.0
+
 plotly==5.18.0
 yfinance==0.2.36
 matplotlib==3.8.2
+Flask
+Jinja2

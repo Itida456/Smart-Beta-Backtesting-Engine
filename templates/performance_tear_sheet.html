@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>SolarQuant | Performance Tear Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Add Plotly script -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#8a7359",
+            "on-secondary": "#befff8",
+            "surface-container": "#ffe4c6",
+            "on-error-container": "#520c00",
+            "secondary-fixed": "#9cf2e9",
+            "tertiary-container": "#ffd569",
+            "primary-dim": "#803d00",
+            "on-secondary-fixed-variant": "#006761",
+            "background": "#fff5ed",
+            "surface": "#fff5ed",
+            "surface-bright": "#fff5ed",
+            "outline-variant": "#c3a98b",
+            "error-container": "#f95630",
+            "surface-container-lowest": "#ffffff",
+            "secondary-dim": "#005a54",
+            "on-primary-fixed": "#190700",
+            "tertiary-fixed": "#ffd569",
+            "inverse-on-surface": "#b2997c",
+            "on-primary-container": "#471f00",
+            "error-dim": "#b92902",
+            "secondary": "#006761",
+            "error": "#b02500",
+            "primary-container": "#fb8b36",
+            "surface-dim": "#f3cea3",
+            "primary": "#924600",
+            "on-surface-variant": "#6d583f",
+            "secondary-fixed-dim": "#8ee3db",
+            "on-secondary-fixed": "#004843",
+            "on-tertiary-fixed-variant": "#6c5300",
+            "primary-fixed": "#fb8b36",
+            "surface-container-highest": "#fbd7ae",
+            "tertiary-dim": "#644c00",
+            "on-primary": "#fff0e8",
+            "primary-fixed-dim": "#ea7f2a",
+            "on-secondary-container": "#005c57",
+            "surface-container-low": "#ffeede",
+            "on-tertiary-fixed": "#493700",
+            "on-tertiary-container": "#604a00",
+            "on-primary-fixed-variant": "#542600",
+            "on-background": "#3c2c16",
+            "surface-container-high": "#ffddb6",
+            "on-error": "#ffefec",
+            "inverse-primary": "#fb8b36",
+            "inverse-surface": "#180b00",
+            "surface-variant": "#fbd7ae",
+            "surface-tint": "#924600",
+            "secondary-container": "#9cf2e9",
+            "on-tertiary": "#fff1d7",
+            "tertiary": "#725800",
+            "tertiary-fixed-dim": "#f0c75d",
+            "on-surface": "#3c2c16"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fff5ed;
+      color: #3c2c16;
+    }
+
+    .plus-jakarta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- Top Navigation Shell -->
+    <header class="bg-[#fff5ed]/80 backdrop-blur-xl sticky top-0 z-50 shadow-[0_20px_40px_-15px_rgba(146,70,0,0.08)]">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-[1440px] mx-auto relative">
+            <div class="flex items-center gap-8">
+                <span class="text-2xl font-bold tracking-tighter text-[#924600] italic">SolarQuant</span>
+                <nav class="hidden md:flex gap-6">
+                    <a class="text-[#924600] border-b-2 border-[#924600] pb-1 font-bold"
+                        href="{{ url_for('dashboard') }}">Performance Tear Sheet</a>
+                    <a class="text-[#6d583f] font-medium hover:text-[#924600] transition-colors duration-300" href="{{ url_for('portfolio') }}">Portfolio Logic</a>
+                    <a class="text-[#6d583f] font-medium hover:text-[#924600] transition-colors duration-300"
+                        href="{{ url_for('models_page') }}">Model Horse Race</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+            </div>
+            <div class="bg-[#ffeede] h-[1px] w-full absolute bottom-0 left-0"></div>
+        </div>
+    </header>
+
+  <main class="max-w-[1440px] mx-auto px-8 py-12">
+
+    <header class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <h1 class="text-6xl plus-jakarta font-extrabold tracking-tighter text-on-surface mb-4">
+          Performance <span class="text-primary italic">Tear Sheet</span>
+        </h1>
+        <p class="text-on-surface-variant text-lg leading-relaxed">
+          AI-Powered smart-beta validation engine results. Deep explainability out-performance.
+        </p>
+      </div>
+    </header>
+
+    <!-- KPI Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+      <!-- Portfolio CAGR -->
+      <div
+        class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm flex flex-col justify-between relative overflow-hidden group hover:scale-[1.02] transition-all duration-300">
+        <div>
+          <span class="text-on-surface-variant text-sm font-bold tracking-widest uppercase mb-2 block">Portfolio
+            CAGR</span>
+          <h3 class="text-4xl plus-jakarta font-black text-primary">{{ port_cagr }}%</h3>
+        </div>
+        <div class="mt-4 flex items-center gap-2 text-secondary font-bold">
+          <span class="material-symbols-outlined">trending_up</span>
+          <span>Active Signal</span>
+        </div>
+      </div>
+      <!-- Benchmark CAGR -->
+      <div
+        class="bg-surface-container-low p-8 rounded-[2rem] flex flex-col justify-between border-b-4 border-primary/20 hover:bg-surface-container transition-colors">
+        <div>
+          <span class="text-on-surface-variant text-sm font-bold tracking-widest uppercase mb-2 block">Benchmark
+            CAGR</span>
+          <h3 class="text-4xl plus-jakarta font-black text-on-surface">{{ bench_cagr }}%</h3>
+        </div>
+        <div class="mt-4 flex items-center gap-2 text-on-surface-variant">
+          <span class="material-symbols-outlined">show_chart</span>
+          <span>Nifty 50 Index</span>
+        </div>
+      </div>
+      <!-- Sharpe Ratio -->
+      <div class="bg-tertiary-container/30 p-8 rounded-[2rem] flex flex-col justify-between relative">
+        <div>
+          <span class="text-on-tertiary-container text-sm font-bold tracking-widest uppercase mb-2 block">Sharpe
+            Ratio</span>
+          <h3 class="text-4xl plus-jakarta font-black text-tertiary">{{ port_sharpe }}</h3>
+        </div>
+        <p class="text-on-tertiary-container/70 text-xs mt-4">Risk-Adjusted Alpha Excellence</p>
+      </div>
+      <!-- Max Drawdown -->
+      <div
+        class="bg-surface-container-high p-8 rounded-[2rem] flex flex-col justify-between group hover:shadow-xl transition-all">
+        <div>
+          <span class="text-on-surface-variant text-sm font-bold tracking-widest uppercase mb-2 block">Max
+            Drawdown</span>
+          <h3 class="text-4xl plus-jakarta font-black text-error">{{ port_dd }}%</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area: Charts & Analysis -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Cumulative Equity Curve -->
+      <div
+        class="lg:col-span-2 bg-surface-container-lowest p-10 rounded-[2.5rem] shadow-[0_40px_80px_-30px_rgba(146,70,0,0.05)] border border-outline-variant/10">
+        <div class="flex justify-between items-center mb-10">
+          <div>
+            <h2 class="text-2xl plus-jakarta font-bold text-on-surface">Cumulative Equity Curve</h2>
+            <p class="text-on-surface-variant">Logarithmic Growth Visualization</p>
+          </div>
+        </div>
+        <!-- Dynamic plotly chart -->
+        <div class="w-full h-[400px] relative" id="equity-chart"></div>
+
+      </div>
+
+      <!-- Side Column -->
+      <div class="space-y-8">
+        <!-- Underwater Plot -->
+        <div class="bg-surface-container-low p-8 rounded-[2.5rem] border border-primary-container/10">
+          <h3 class="text-xl plus-jakarta font-bold mb-6 text-on-surface">Underwater Plot</h3>
+          <div class="w-full h-48" id="dd-chart"></div>
+          <div class="mt-4 flex justify-between text-xs font-bold text-on-surface-variant">
+            <span>Max Dip: {{ port_dd }}%</span>
+          </div>
+        </div>
+
+        <!-- Strategy Attributes -->
+        <div class="bg-gradient-to-br from-secondary to-secondary-dim p-8 rounded-[2.5rem] text-on-secondary">
+          <h3 class="text-xl plus-jakarta font-bold mb-6">Risk Profile</h3>
+          <ul class="space-y-4">
+            <li class="flex items-center justify-between pb-4 border-b border-white/10">
+              <span class="text-sm opacity-80">Volatility (Ann)</span>
+              <span class="font-bold">{{ port_vol }}%</span>
+            </li>
+            <li class="flex items-center justify-between pb-4 border-b border-white/10">
+              <span class="text-sm opacity-80">Sortino Ratio</span>
+              <span class="font-bold text-on-secondary">{{ sortino }}</span>
+            </li>
+            <li class="flex items-center justify-between pb-4 border-b border-white/10">
+              <span class="text-sm opacity-80">Calmar Ratio</span>
+              <span class="font-bold">{{ calmar }}</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-sm opacity-80">Win Rate</span>
+              <span class="font-bold">{{ win_rate }}%</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+</body>
+
+</html>
+
+
+<!-- Inject Plotly JSON -->
+<script type="text/javascript">
+  var eq_fig = {{ graph_json_eq | safe }};
+  Plotly.newPlot('equity-chart', eq_fig.data, eq_fig.layout, {responsive: true});
+  
+  var dd_fig = {{ graph_json_dd | safe }};
+  Plotly.newPlot('dd-chart', dd_fig.data, dd_fig.layout, {responsive: true});
+</script>

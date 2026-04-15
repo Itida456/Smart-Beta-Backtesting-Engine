@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SolarQuant | Portfolio Logic</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Inter:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8a7359",
+                        "on-secondary": "#befff8",
+                        "surface-container": "#ffe4c6",
+                        "on-error-container": "#520c00",
+                        "secondary-fixed": "#9cf2e9",
+                        "tertiary-container": "#ffd569",
+                        "primary-dim": "#803d00",
+                        "on-secondary-fixed-variant": "#006761",
+                        "background": "#fff5ed",
+                        "surface": "#fff5ed",
+                        "surface-bright": "#fff5ed",
+                        "outline-variant": "#c3a98b",
+                        "error-container": "#f95630",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-dim": "#005a54",
+                        "on-primary-fixed": "#190700",
+                        "tertiary-fixed": "#ffd569",
+                        "inverse-on-surface": "#b2997c",
+                        "on-primary-container": "#471f00",
+                        "error-dim": "#b92902",
+                        "secondary": "#006761",
+                        "error": "#b02500",
+                        "primary-container": "#fb8b36",
+                        "surface-dim": "#f3cea3",
+                        "primary": "#924600",
+                        "on-surface-variant": "#6d583f",
+                        "secondary-fixed-dim": "#8ee3db",
+                        "on-secondary-fixed": "#004843",
+                        "on-tertiary-fixed-variant": "#6c5300",
+                        "primary-fixed": "#fb8b36",
+                        "surface-container-highest": "#fbd7ae",
+                        "tertiary-dim": "#644c00",
+                        "on-primary": "#fff0e8",
+                        "primary-fixed-dim": "#ea7f2a",
+                        "on-secondary-container": "#005c57",
+                        "surface-container-low": "#ffeede",
+                        "on-tertiary-fixed": "#493700",
+                        "on-tertiary-container": "#604a00",
+                        "on-primary-fixed-variant": "#542600",
+                        "on-background": "#3c2c16",
+                        "surface-container-high": "#ffddb6",
+                        "on-error": "#ffefec",
+                        "inverse-primary": "#fb8b36",
+                        "inverse-surface": "#180b00",
+                        "surface-variant": "#fbd7ae",
+                        "surface-tint": "#924600",
+                        "secondary-container": "#9cf2e9",
+                        "on-tertiary": "#fff1d7",
+                        "tertiary": "#725800",
+                        "tertiary-fixed-dim": "#f0c75d",
+                        "on-surface": "#3c2c16"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff5ed;
+            color: #3c2c16;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+    <!-- Top Navigation Shell -->
+    <header class="bg-[#fff5ed]/80 backdrop-blur-xl sticky top-0 z-50 shadow-[0_20px_40px_-15px_rgba(146,70,0,0.08)]">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-[1440px] mx-auto relative">
+            <div class="flex items-center gap-8">
+                <span class="text-2xl font-bold tracking-tighter text-[#924600] italic">SolarQuant</span>
+                <nav class="hidden md:flex gap-6">
+                    <a class="text-[#6d583f] font-medium hover:text-[#924600] transition-colors duration-300"
+                        href="{{ url_for('dashboard') }}">Performance Tear Sheet</a>
+                    <a class="text-[#924600] border-b-2 border-[#924600] pb-1 font-bold" href="{{ url_for('portfolio') }}">Portfolio Logic</a>
+                    <a class="text-[#6d583f] font-medium hover:text-[#924600] transition-colors duration-300"
+                        href="{{ url_for('models_page') }}">Model Horse Race</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+            </div>
+            <div class="bg-[#ffeede] h-[1px] w-full absolute bottom-0 left-0"></div>
+        </div>
+    </header>
+    <main class="max-w-[1440px] mx-auto px-8 py-12">
+        <!-- Header Section with Asymmetric Layout -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div class="max-w-2xl">
+                <div
+                    class="inline-flex items-center gap-2 bg-tertiary-container text-on-tertiary-container px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4">
+                    <span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                    Live Alpha Generation
+                </div>
+                <h1 class="text-5xl md:text-6xl font-black tracking-tight text-on-surface leading-[0.9] mb-6">
+                    Portfolio <span class="text-primary italic">Logic</span> View
+                </h1>
+                <p class="text-on-surface-variant text-lg max-w-lg leading-relaxed">
+                    Deciphering neural weightings and smart-beta allocation logic for the Q2 optimal harvest.
+                    Institutional grade transparency for algorithmic decisions.
+                </p>
+            </div>
+            <div class="flex flex-col items-end">
+                <div class="text-on-surface-variant font-label text-sm font-semibold mb-1 uppercase tracking-tighter">
+                    Current Snapshot</div>
+                <div class="text-3xl font-black text-primary font-headline">As of {{ latest_date }}</div>
+
+            </div>
+        </div>
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Column: Top 15 Allocations -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-2xl font-bold text-on-background flex items-center gap-2">
+                        Top 15 Allocations
+                        <span
+                            class="text-sm font-normal text-on-surface-variant bg-surface-container px-3 py-1 rounded-full italic">High
+                            Conviction</span>
+                    </h2>
+                </div>
+                <div class="space-y-3">
+                    <!-- Table Header -->
+                    <div
+                        class="grid grid-cols-12 px-6 py-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant/60">
+                        <div class="col-span-5">Instrument</div>
+                        <div class="col-span-3 text-center">Weighting</div>
+                        <div class="col-span-4 text-right">Predicted Return</div>
+                    </div>
+                    <!-- Allocation Rows -->
+                    {% for holding in top_15 %}
+                    <div
+                        class="group grid grid-cols-12 items-center px-6 py-4 {% if loop.index % 2 == 0 %}bg-surface{% else %}bg-surface-container-low{% endif %} rounded-2xl hover:bg-surface-container-lowest hover:scale-[1.01] hover:shadow-xl transition-all duration-300">
+                        <div class="col-span-5 flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold">
+                                {{ holding.Symbol[:2] }}</div>
+                            <div>
+                                <div class="font-bold text-on-surface">{{ holding.Symbol }}</div>
+                            </div>
+                        </div>
+                        <div class="col-span-3 flex justify-center">
+                            <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden max-w-[100px]">
+                                <div class="h-full bg-primary rounded-full" style="width: {{ (holding.Predicted_Return / max_return) * 100 }}%;"></div>
+                            </div>
+                        </div>
+                        <div class="col-span-4 text-right">
+                            <span
+                                class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-black text-sm">{{ "%.2f"|format(holding.Predicted_Return * 100) }}%</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+            <!-- Right Column: Global SHAP Explainer -->
+            <div class="lg:col-span-5">
+                <div class="bg-surface-container-high rounded-[2rem] p-8 shadow-2xl relative overflow-hidden">
+                    <!-- Background Glow -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-container/20 blur-[80px] rounded-full">
+                    </div>
+                    <div class="relative z-10">
+                        <h2 class="text-3xl font-black text-on-surface mb-2">Global SHAP Explainer</h2>
+                        <p class="text-on-surface-variant text-sm mb-10 leading-relaxed">
+                            Quantifying the impact of specific features on the model's predictive output for the current
+                            period.
+                        </p>
+                        <div class="space-y-6">
+                            {% for feature_data in shap_data %}
+                            <div class="group">
+                                <div
+                                    class="flex justify-between text-xs font-black uppercase tracking-widest text-on-surface mb-2">
+                                    <span>{{ feature_data.feature.replace('_', ' ') }}</span>
+                                    <span class="text-primary">+{{ "%.4f"|format(feature_data.importance) }} Mean |SHAP|</span>
+                                </div>
+                                <div class="flex gap-1 h-8">
+                                    <div
+                                        class="h-full bg-primary rounded-l-lg group-hover:opacity-80 transition-opacity" style="width: {{ feature_data.percent * 0.8 }}%;">
+                                    </div>
+                                    <div class="h-full bg-primary/30 group-hover:opacity-80 transition-opacity" style="width: {{ feature_data.percent * 0.2 }}%;">
+                                    </div>
+                                    <div class="h-full bg-surface-container rounded-r-lg" style="width: {{ 100 - feature_data.percent }}%;"></div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <!-- Insight Card -->
+                        <div class="mt-12 bg-white/40 backdrop-blur-md rounded-2xl p-6 border border-white/50">
+                            <div class="flex gap-4 items-start">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-on-primary-container">psychology</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-on-surface mb-1">AI Logic Highlight</h4>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed">
+                                        The model is currently prioritizing <span
+                                            class="font-bold text-primary">Momentum Scalability</span> over raw value
+                                        metrics, reflecting a risk-on environment for the tech sector.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Secondary Info -->
+                <div class="mt-8 flex gap-4">
+                    <div class="flex-1 bg-surface-container-low p-6 rounded-3xl">
+                        <div class="text-xs font-bold text-on-surface-variant/60 uppercase tracking-tighter mb-1">Model
+                            Confidence</div>
+                        <div class="text-2xl font-black text-secondary">94.2%</div>
+                    </div>
+                    <div class="flex-1 bg-surface-container-low p-6 rounded-3xl">
+                        <div class="text-xs font-bold text-on-surface-variant/60 uppercase tracking-tighter mb-1">Alpha
+                            Leakage</div>
+                        <div class="text-2xl font-black text-error">Low</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Section 3: Sector Distribution (Bento) -->
+        <div class="mt-20">
+            <h2 class="text-3xl font-black text-on-surface mb-8">Strategic Distribution</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 h-auto md:h-80">
+                <div
+                    class="md:col-span-2 bg-gradient-to-br from-primary to-primary-container rounded-[2rem] p-8 text-on-primary relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute right-[-10%] top-[-10%] w-48 h-48 bg-white/20 blur-3xl rounded-full"></div>
+                    <div>
+                        <div class="text-sm font-bold uppercase tracking-widest opacity-80 mb-2">Dominant Sector</div>
+                        <h3 class="text-4xl font-black tracking-tight">Information Technology</h3>
+                    </div>
+                    <div class="flex items-end justify-between">
+                        <div class="text-6xl font-black italic">42%</div>
+                        <span class="material-symbols-outlined text-5xl opacity-40">terminal</span>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container rounded-[2rem] p-8 flex flex-col justify-between border-2 border-primary/5">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-primary mb-2">Consumer Disc.</div>
+                        <div class="text-3xl font-black text-on-surface">18.5%</div>
+                    </div>
+                    <div class="w-full h-1 bg-primary/20 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary w-[18%]"></div>
+                    </div>
+                </div>
+                <div
+                    class="bg-secondary-container rounded-[2rem] p-8 flex flex-col justify-between border-2 border-secondary/5">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Health Care</div>
+                        <div class="text-3xl font-black text-on-surface">12.2%</div>
+                    </div>
+                    <div class="w-full h-1 bg-secondary/20 rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary w-[12%]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer Space -->
+    <footer
+        class="max-w-[1440px] mx-auto px-8 py-12 text-center text-on-surface-variant/40 text-xs font-label uppercase tracking-widest">
+        SolarQuant Institutional Terminal © 2026. All rights reserved.
+    </footer>
+</body>
+
+</html>
