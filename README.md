@@ -23,11 +23,10 @@ The pipeline consists of 4 modular pillars:
 - Prevents look-ahead bias by aligning prediction features at the end of Month $T$ exclusively to target returns realized in Month $T+1$.
 - Computes comprehensive vector-based metrics including CAGR, Volatility, Sharpe Ratio, and Drawdowns relative directly to the raw Nifty 50 Index.
 
-### 4. Interactive Web Dashboard (`app.py`)
-- Built with Streamlit for a sleek, modern, glassmorphic layout.
-- Integrates interactive `plotly` charts displaying the Portfolio's Equity Curve and Underwater Drawdown depth.
-- Displays the real-time evaluation metrics from the Model Horse Race.
-- Filters and presents the "Current Month Allocation" grid alongside a native **Global SHAP Summary Plot** explicitly detailing *why* the AI selected the current Top 15 holdings.
+### 4. Interactive Web Dashboard (`app_flask.py`)
+- Built with Flask, vanilla HTML, and Tailwind CSS for a highly responsive, custom-designed premium interface.
+- Includes a top navigation workflow splitting the app across three core endpoints: Performance Tear Sheet, Portfolio Logic, and Model Horse Race.
+- Incorporates dynamic templating (Jinja2) to render dynamic quantitative metrics, backtest evaluations, and SHAP logic grids directly from the pipeline infrastructure.
 
 ## Installation 
 
@@ -52,7 +51,7 @@ python quant_engine.py
 python backtester.py
 
 # 4. Launch the AI Dashboard locally
-streamlit run app.py
+python app_flask.py
 ```
 
 ## Explainable AI (SHAP)
